@@ -1,0 +1,682 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F9F7F2;
+  color: #1A1D1A;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+/* Ust Menu */
+/* Sayfa kayinca ustte sabit kalan menu */
+.ust-alan {
+  background-color: #F9F7F2;
+  border-bottom: 1px solid #DCD8CE;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo ve linkleri yan yana dizer (Flexbox) */
+.menu-cubugu {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo-alani {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #162B4D;
+}
+
+.logo-resim {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.logo-yazi {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.menu-listesi {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.menu-link {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #1A1D1A;
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.menu-link:hover,
+.menu-link.aktif {
+  color: #1E3F35;
+  border-bottom-color: #1E3F35;
+}
+
+/* Ana Kapsayici */
+.kapsayici {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.ayrac {
+  border: none;
+  border-top: 1px solid #DCD8CE;
+  margin: 44px 0;
+}
+
+/* Giris Banneri */
+/* Koyu zeminli giris banner kutusu */
+.giris-alani {
+  position: relative;
+  overflow: hidden;
+  background-color: #162B4D;
+  border-left: 4px solid #1E3F35;
+  padding: 56px 48px;
+}
+
+/* Saydam arka plan fotografi */
+.giris-arka-resim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+}
+
+.giris-icerik {
+  position: relative;
+  z-index: 2;
+}
+
+.ana-baslik {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+.giris-slogan {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 21px;
+  font-style: italic;
+  color: #EFECE4;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  max-width: 760px;
+}
+
+/* Giris yazisini 2 sutuna boler  */
+.giris-metin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  color: #F4F1EA;
+  font-size: 16px;
+}
+
+.giris-buton-alani {
+  margin-top: 28px;
+}
+
+.giris-buton {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #F9F7F2;
+  color: #162B4D;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.giris-buton:hover {
+  background-color: #1E3F35;
+  color: #FFFFFF;
+}
+
+/* Bolum Basliklari */
+.bolum-baslik-alani {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.bolum-baslik {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #162B4D;
+}
+
+.bolum-aciklama {
+  max-width: 420px;
+  font-size: 15px;
+  color: #4A524D;
+  font-style: italic;
+}
+
+/* Ana Sayfa Kategori Kartlari */
+/* Ana sayfa 2x2 kategori kart duzeni */
+.kategori-izgara {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.kategori-kart {
+  display: block;
+  text-decoration: none;
+  background-color: #FFFFFF;
+  border: 1px solid #DCD8CE;
+  color: #1A1D1A;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.kategori-kart:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(22, 43, 77, 0.12);
+}
+
+.kategori-resim {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.kategori-bilgi {
+  padding: 22px;
+  border-top: 3px solid #1E3F35;
+}
+
+.kategori-sayi {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #1E3F35;
+  margin-bottom: 6px;
+}
+
+.kategori-bilgi h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  color: #162B4D;
+  margin-bottom: 8px;
+}
+
+.kategori-bilgi p {
+  font-size: 14px;
+  color: #4A524D;
+}
+
+/* Galeri Izgarasi */
+/* Galeri fotograflarini 3 sutun dizer */
+.galeri-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.galeri-kart {
+  background-color: #FFFFFF;
+  border: 1px solid #DCD8CE;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.galeri-kart:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(22, 43, 77, 0.1);
+}
+
+.kart-etiket {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #1E3F35;
+  margin-bottom: 6px;
+}
+
+.kart-baslik {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  color: #162B4D;
+  margin-bottom: 12px;
+}
+
+/* Tum resimleri 4:5 dikey oranda keser */
+.resim-cerceve {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #DCD8CE;
+  background-color: #EFECE4;
+}
+
+.galeri-resim {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+
+/* Uzerine gelince resmi hafif buyutur */
+.resim-cerceve:hover .galeri-resim {
+  transform: scale(1.04);
+}
+
+.kart-aciklama {
+  font-size: 14px;
+  font-style: italic;
+  color: #4A524D;
+  margin-top: 14px;
+  line-height: 1.55;
+}
+
+/* Buyutme Penceresi */
+.buyutme {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Linke tiklaninca kutuyu acar */
+.buyutme:target {
+  display: flex;
+}
+
+.buyutme-arka {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(16, 24, 38, 0.82);
+}
+
+/* Sol resim, sag bilgi */
+.buyutme-kutusu {
+  position: relative;
+  z-index: 2;
+  background-color: #F9F7F2;
+  border: 1px solid #DCD8CE;
+  display: grid;
+  grid-template-columns: auto 340px;
+  max-width: 1020px;
+  max-height: 86vh;
+  overflow: hidden;
+}
+
+.buyutme-kutusu img {
+  display: block;
+  width: auto;
+  max-width: 640px;
+  max-height: 86vh;
+  margin: 0;
+}
+
+.buyutme-bilgi {
+  padding: 28px 24px;
+  border-left: 3px solid #1E3F35;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.buyutme-bilgi h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  color: #162B4D;
+  margin-bottom: 10px;
+}
+
+.buyutme-bilgi p {
+  font-size: 15px;
+  font-style: italic;
+  color: #4A524D;
+  line-height: 1.6;
+}
+
+.buyutme-butonlar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #DCD8CE;
+}
+
+.buyutme-yon {
+  display: flex;
+  gap: 8px;
+}
+
+.buton {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #162B4D;
+  background-color: #FFFFFF;
+  color: #162B4D;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.buton:hover {
+  background-color: #1E3F35;
+  border-color: #1E3F35;
+  color: #FFFFFF;
+}
+
+.buton-kapat {
+  background-color: #162B4D;
+  color: #FFFFFF;
+}
+
+/* Alt Kisim (Footer) */
+.alt-alan {
+  background-color: #EFECE4;
+  border-top: 1px solid #DCD8CE;
+  padding: 48px 0;
+  margin-top: 56px;
+}
+
+/* Proje ozeti ve ekip listesi */
+.alt-icerik {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 36px;
+}
+
+.alt-hakkinda {
+  background-color: #FFFFFF;
+  border: 1px solid #DCD8CE;
+  border-left: 4px solid #1E3F35;
+  padding: 28px;
+}
+
+.kucuk-etiket {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #1E3F35;
+  margin-bottom: 10px;
+}
+
+.alt-baslik {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  color: #162B4D;
+  margin-bottom: 12px;
+}
+
+.alt-metin {
+  font-size: 15px;
+  color: #4A524D;
+}
+
+.eksen-izgara {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #DCD8CE;
+}
+
+.eksen-kutu {
+  border-top: 2px solid #1E3F35;
+  padding-top: 8px;
+}
+
+.eksen-baslik {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #162B4D;
+}
+
+.eksen-not {
+  font-size: 13px;
+  color: #4A524D;
+}
+
+.ekip-listesi {
+  list-style: none;
+  margin-bottom: 22px;
+}
+
+.ekip-listesi li {
+  padding: 9px 0;
+  border-bottom: 1px solid #DCD8CE;
+}
+
+.ekip-listesi strong {
+  display: block;
+  color: #162B4D;
+}
+
+.ekip-listesi span {
+  font-size: 13px;
+  color: #4A524D;
+}
+
+.yukari-don {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid #162B4D;
+  color: #162B4D;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.yukari-don:hover {
+  background-color: #162B4D;
+  color: #FFFFFF;
+}
+
+/* Mobil Uyumu */
+
+@media (max-width: 820px) {
+  .buyutme-kutusu {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .buyutme-kutusu img {
+    max-width: 100%;
+    max-height: 54vh;
+    margin: 0 auto;
+  }
+
+  .buyutme-bilgi {
+    border-left: none;
+    border-top: 3px solid #1E3F35;
+    padding: 20px;
+  }
+}
+
+/* Tablet ekranda 2 sutuna dusurur */
+@media (max-width: 960px) {
+  .galeri-izgara {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .alt-icerik {
+    grid-template-columns: 1fr;
+  }
+
+  .giris-metin {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Telefon ekranda tek sutuna dusurur */
+@media (max-width: 640px) {
+  .giris-alani {
+    padding: 32px 22px;
+  }
+
+  .ana-baslik {
+    font-size: 36px;
+  }
+
+  .bolum-baslik {
+    font-size: 28px;
+  }
+
+  .kategori-izgara,
+  .galeri-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .eksen-izgara {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Sayfa Temalari (Kategoriye Gore Renk Paleti) */
+body.sayfa-koylar {
+  background-color: #DCE8F0;
+}
+body.sayfa-koylar .ust-alan {
+  background-color: #DCE8F0;
+}
+body.sayfa-koylar .alt-alan {
+  background-color: #CDDDE8;
+}
+body.sayfa-koylar .galeri-kart {
+  border-top: 3px solid #162B4D;
+}
+body.sayfa-koylar .kart-etiket,
+body.sayfa-koylar .kucuk-etiket,
+body.sayfa-koylar .bolum-baslik {
+  color: #162B4D;
+}
+
+body.sayfa-dereler {
+  background-color: #D8ECE5;
+}
+body.sayfa-dereler .ust-alan {
+  background-color: #D8ECE5;
+}
+body.sayfa-dereler .alt-alan {
+  background-color: #C8E2D9;
+}
+body.sayfa-dereler .galeri-kart {
+  border-top: 3px solid #14594F;
+}
+body.sayfa-dereler .kart-etiket,
+body.sayfa-dereler .kucuk-etiket,
+body.sayfa-dereler .bolum-baslik {
+  color: #14594F;
+}
+
+body.sayfa-orman {
+  background-color: #DCE7D8;
+}
+body.sayfa-orman .ust-alan {
+  background-color: #DCE7D8;
+}
+body.sayfa-orman .alt-alan {
+  background-color: #CEDCC9;
+}
+body.sayfa-orman .galeri-kart {
+  border-top: 3px solid #224B2A;
+}
+body.sayfa-orman .kart-etiket,
+body.sayfa-orman .kucuk-etiket,
+body.sayfa-orman .bolum-baslik {
+  color: #224B2A;
+}
+
+body.sayfa-mimari {
+  background-color: #ECE0CF;
+}
+body.sayfa-mimari .ust-alan {
+  background-color: #ECE0CF;
+}
+body.sayfa-mimari .alt-alan {
+  background-color: #E0D0BA;
+}
+body.sayfa-mimari .galeri-kart {
+  border-top: 3px solid #6E4730;
+}
+body.sayfa-mimari .kart-etiket,
+body.sayfa-mimari .kucuk-etiket,
+body.sayfa-mimari .bolum-baslik {
+  color: #6E4730;
+}
